@@ -1,0 +1,33 @@
+* {
+  margin: 5px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.App {
+  text-align: center;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.delete {
+  color: red;
+  cursor: pointer;
+}
+
+input {
+  outline: none;
+}
+
+input:checked + span {
+  text-decoration: line-through;
+}

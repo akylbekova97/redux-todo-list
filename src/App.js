@@ -1,27 +1,29 @@
-import React from 'react';
-import Heaeder from './components/Header';
-import Products from './components/Products';
+import { useState } from 'react'
+import './App.css'
+import TodoList from './components/TodoList'
+import InputField from './components/InputField'
+import { useDispatch } from 'react-redux'
+import { addTodo } from './store/todoSlice'
 
 function App() {
+  const [text, setText] = useState('')
+  const dicpatch = useDispatch()
 
-  const DUMMY_PRODUCTS = [
-    {id: '1', title: 'Tolite Paper', prise: 10},
-    {id: '2', title: 'Carpet', prise: 20000},
-    {id: '3', title: 'Notebook', prise: 40000}
-  ]
+  const addTask = () => {
+    dicpatch(addTodo({ text }))
+    setText('')
+  }
 
   return (
-    <div className="App">
-      <Heaeder />  
-      <Products products = {DUMMY_PRODUCTS} num = {10} bool = {false}/>
+    <div>
+      <InputField text={text} handleInput={setText} handleSubmit={addTask} />
+
+      <TodoList />
     </div>
-  );
+  )
 }
 
-
-
-export default App;
-
+export default App
 
 // Props - (от английского) свойство
 // Propus - proportis. это способ передачи данных от родительского компонента к дочерному компоненту
